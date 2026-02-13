@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betty's Luxury Birthday 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+body{
+margin:0;
+padding:0;
+font-family:'Poppins',sans-serif;
+background:url('https://images.unsplash.com/photo-1519677100203-a0e668c92439?q=80&w=3840&auto=format&fit=crop') no-repeat center center fixed;
+background-size:cover;
+color:white;
+overflow:hidden;
+}
+
+/* Dark romantic overlay */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(to bottom right,rgba(0,0,0,0.7),rgba(60,0,0,0.6));
+z-index:-1;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:700px;
+padding:45px;
+border-radius:30px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(25px);
+box-shadow:0 0 60px rgba(255,215,0,0.7);
+text-align:center;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translate(-50%,-45%) scale(0.9);}
+to{opacity:1;transform:translate(-50%,-50%) scale(1);}
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:48px;
+color:gold;
+text-shadow:0 0 25px gold;
+}
+
+/* ================= INPUT ================= */
+input{
+width:80%;
+padding:15px;
+margin:15px 0;
+border-radius:40px;
+border:none;
+text-align:center;
+font-size:16px;
+background:rgba(255,255,255,0.2);
+color:white;
+outline:none;
+box-shadow:inset 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* ================= PREMIUM BUTTON ================= */
+button{
+position:relative;
+padding:15px 45px;
+margin:12px;
+border:none;
+border-radius:50px;
+font-size:16px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+background:linear-gradient(270deg,#ff4d6d,#ff758c,#ffb3c1,#ff4d6d);
+background-size:600% 600%;
+animation:gradientFlow 6s ease infinite;
+box-shadow:0 0 30px rgba(255,105,180,0.9);
+transition:0.4s;
+overflow:hidden;
+}
+
+button:hover{
+transform:scale(1.15) rotate(-1deg);
+box-shadow:0 0 60px rgba(255,20,147,1);
+}
+
+/* Shine sweep */
+button::before{
+content:"";
+position:absolute;
+top:0;
+left:-75%;
+width:50%;
+height:100%;
+background:rgba(255,255,255,0.4);
+transform:skewX(-20deg);
+transition:0.7s;
+}
+button:hover::before{
+left:125%;
+}
+
+@keyframes gradientFlow{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard{
+display:none;
+overflow-y:auto;
+height:90vh;
+}
+
+.section{
+margin:30px 0;
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,0.12);
+box-shadow:0 0 30px rgba(255,255,255,0.3);
+animation:glowPulse 3s infinite alternate;
+}
+
+@keyframes glowPulse{
+from{box-shadow:0 0 20px rgba(255,182,193,0.3);}
+to{box-shadow:0 0 45px rgba(255,182,193,0.7);}
+}
+
+/* Floating sparkles */
+.sparkle{
+position:fixed;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+<h1>🎂 Happy Birthday Betty 🎂</h1>
+<p>Private Luxury Access 💛</p>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<br>
+<button onclick="login()">Enter My World ✨</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="container dashboard" id="dashboard">
+<h1>Welcome My Queen 💛</h1>
+
+<div class="section">
+<h3>💌 Magical Love Letter</h3>
+<p id="letter"></p>
+</div>
+
+<div class="section">
+<h3>💎 Surprise 1 – 365 Reasons Generator</h3>
+<p id="reason">Click to reveal why I love you 💛</p>
+<button onclick="newReason()">Reveal Reason</button>
+</div>
+
+<div class="section">
+<h3>🎆 Surprise 2 – Romantic Explosion</h3>
+<button onclick="confetti()">Explode With Love ✨</button>
+</div>
+
+<div class="section">
+<h3>💍 Surprise 3 – Future Promise</h3>
+<p>Click below to unlock our destiny 💛</p>
+<button onclick="alert('Forever starts today 💍💛')">Unlock Future</button>
+</div>
+
+<div class="section">
+<h3>🌹 Surprise 4 – Golden Rose Shower</h3>
+<button onclick="roseShower()">Send Roses 🌹</button>
+</div>
+
+</div>
+
+<!-- Background Music -->
+<div id="music"></div>
+
+<script>
+
+/* LOGIN */
+function login(){
+const user=document.getElementById("username").value.trim();
+const pass=document.getElementById("password").value.trim();
+
+if(user==="love" && pass==="josee"){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("dashboard").style.display="block";
+typeLetter();
+playMusic();
+startSparkles();
+}else{
+alert("Access Denied 💔");
+}
+}
+
+/* LETTER */
+function typeLetter(){
+let text="Betty, you are my dream, my peace, my forever. Today is about you, but every day I celebrate you. Happy Birthday my love 💛";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}}
+type();
+}
+
+/* MUSIC (Busy Signal) */
+function playMusic(){
+document.getElementById("music").innerHTML=
+`<iframe width="0" height="0"
+src="https://www.youtube.com/embed/WmBs0SQ6Gi0?autoplay=1&loop=1&playlist=WmBs0SQ6Gi0"
+frameborder="0" allow="autoplay"></iframe>`;
+}
+
+/* REASONS */
+const reasons=[
+"Because your smile heals my bad days.",
+"Because you are my peace.",
+"Because your heart is pure gold.",
+"Because life is brighter with you.",
+"Because you are my forever."
+];
+function newReason(){
+document.getElementById("reason").innerText=
+reasons[Math.floor(Math.random()*reasons.length)];
+}
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.innerHTML="✨";
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top=Math.random()*100+"vh";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1500);
+}
+}
+
+/* ROSE SHOWER */
+function roseShower(){
+setInterval(()=>{
+let r=document.createElement("div");
+r.className="sparkle";
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),6000);
+},300);
+}
+
+/* SPARKLES */
+function startSparkles(){
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="💖";
+s.style.left=Math.random()*100+"vw";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),6000);
+},600);
+}
+
+</script>
+
+</body>
+</html>
